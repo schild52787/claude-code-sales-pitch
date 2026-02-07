@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code for Convenience Distribution — Executive Brief</title>
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #d4a574;
+    --blue: #2563eb;
+    --green: #059669;
+    --red: #dc2626;
+    --gray100: #f8f9fa;
+    --gray200: #e9ecef;
+    --gray500: #6b7280;
+    --gray700: #374151;
+    --gray900: #111827;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', 'Times New Roman', serif; color: var(--gray900); background: #fff; line-height: 1.7; }
+  .hero { background: linear-gradient(135deg, var(--primary) 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 80px 60px 60px; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,165,116,0.15) 0%, transparent 70%); border-radius: 50%; }
+  .hero-badge { display: inline-block; background: rgba(212,165,116,0.2); border: 1px solid var(--accent); color: var(--accent); padding: 6px 18px; border-radius: 20px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; }
+  .hero h1 { font-size: 42px; font-weight: 700; line-height: 1.2; max-width: 800px; margin-bottom: 20px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.subtitle { font-size: 20px; color: #b0b8c8; max-width: 700px; line-height: 1.6; }
+  .hero-stats { display: flex; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
+  .hero-stat .label { font-size: 13px; color: #8892a4; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+  section { padding: 60px 0; border-bottom: 1px solid var(--gray200); }
+  section:last-of-type { border-bottom: none; }
+  .section-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h2 { font-size: 30px; color: var(--primary); margin-bottom: 20px; line-height: 1.3; }
+  h3 { font-size: 22px; color: var(--primary); margin: 30px 0 12px; line-height: 1.3; }
+  p { margin-bottom: 16px; color: var(--gray700); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 30px 0; }
+  .problem-card { background: var(--gray100); border-left: 4px solid var(--red); padding: 24px; border-radius: 0 8px 8px 0; }
+  .problem-card h4 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--red); margin-bottom: 8px; }
+  .problem-card p { font-size: 15px; margin: 0; }
+  .use-case { background: #fff; border: 1px solid var(--gray200); border-radius: 12px; padding: 36px; margin: 24px 0; transition: box-shadow 0.2s; }
+  .use-case:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .use-case-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+  .use-case-number { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray500); }
+  .use-case h3 { margin: 4px 0 0; font-size: 22px; }
+  .lever-badge { display: inline-block; background: #f0fdf4; border: 1px solid #bbf7d0; color: var(--green); padding: 8px 20px; border-radius: 8px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 700; }
+  .use-case-body { margin-top: 12px; }
+  .use-case-body p { font-size: 16px; }
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+  .before, .after { padding: 20px; border-radius: 8px; font-size: 14px; }
+  .before { background: #fef2f2; border: 1px solid #fecaca; }
+  .after { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .before strong, .after strong { display: block; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .before strong { color: var(--red); }
+  .after strong { color: var(--green); }
+  .before ul, .after ul { list-style: none; padding: 0; }
+  .before li, .after li { padding: 4px 0; color: var(--gray700); line-height: 1.5; }
+  .before li::before { content: "\2013  "; color: var(--red); font-weight: 700; }
+  .after li::before { content: "+  "; color: var(--green); font-weight: 700; }
+  .impact-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; }
+  .impact-table th { background: var(--primary); color: #fff; padding: 14px 16px; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .impact-table td { padding: 14px 16px; border-bottom: 1px solid var(--gray200); color: var(--gray700); }
+  .impact-table tr:nth-child(even) { background: var(--gray100); }
+  .callout { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; padding: 40px 48px; border-radius: 12px; margin: 40px 0; position: relative; }
+  .callout::before { content: '\201C'; font-size: 80px; color: var(--accent); position: absolute; top: 10px; left: 24px; line-height: 1; opacity: 0.5; }
+  .callout p { font-size: 20px; color: #e2e8f0; font-style: italic; line-height: 1.6; margin: 0; padding-left: 40px; }
+  .callout .attribution { font-style: normal; font-size: 14px; color: var(--accent); margin-top: 16px; padding-left: 40px; }
+  .timeline { position: relative; margin: 30px 0; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+  .timeline-item { position: relative; margin-bottom: 30px; }
+  .timeline-item::before { content: ''; position: absolute; left: -33px; top: 6px; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--accent); }
+  .timeline-phase { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .timeline-item h4 { font-size: 18px; color: var(--primary); margin-bottom: 6px; }
+  .timeline-item p { font-size: 15px; margin: 0; }
+  .cta-section { background: linear-gradient(135deg, var(--primary) 0%, #0f3460 100%); color: #fff; padding: 60px; text-align: center; border-radius: 12px; margin: 40px 0; }
+  .cta-section h2 { color: #fff; margin-bottom: 16px; }
+  .cta-section p { color: #b0b8c8; font-size: 18px; max-width: 600px; margin: 0 auto 30px; }
+  .cta-button { display: inline-block; background: var(--accent); color: var(--primary); padding: 16px 40px; border-radius: 8px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 700; text-decoration: none; letter-spacing: 0.5px; }
+  footer { text-align: center; padding: 30px 40px; color: var(--gray500); font-size: 13px; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .cap-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 24px 0; }
+  .cap-card { background: var(--gray100); padding: 24px; border-radius: 8px; text-align: center; }
+  .cap-card .icon { font-size: 32px; margin-bottom: 12px; }
+  .cap-card h4 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 8px; }
+  .cap-card p { font-size: 14px; margin: 0; }
+  /* ROI Calculator */
+  .roi-section { background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%); padding: 50px 0; border-bottom: 1px solid var(--gray200); }
+  .roi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 30px 0; }
+  .roi-card { background: #fff; border-radius: 12px; padding: 32px 24px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .roi-card .roi-num { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+  .roi-card .roi-unit { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .roi-card .roi-desc { font-size: 14px; color: var(--gray500); margin-top: 12px; line-height: 1.4; }
+  .roi-breakdown { background: #fff; border-radius: 12px; padding: 32px; margin: 24px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .roi-breakdown table { width: 100%; border-collapse: collapse; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; }
+  .roi-breakdown th { text-align: left; padding: 12px 16px; border-bottom: 2px solid var(--primary); color: var(--primary); font-weight: 600; }
+  .roi-breakdown td { padding: 10px 16px; border-bottom: 1px solid var(--gray200); }
+  .roi-breakdown tr:last-child { background: #f0fdf4; font-weight: 700; }
+  .roi-breakdown .roi-total { font-size: 18px; color: var(--green); font-weight: 800; }
+
+  /* Demo output section */
+  .demo-section { background: var(--primary); color: #fff; padding: 60px 0; }
+  .demo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 24px 0; }
+  .demo-tab { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 16px 12px; text-align: center; transition: all 0.2s; cursor: default; }
+  .demo-tab:hover { background: rgba(212,165,116,0.2); border-color: var(--accent); transform: translateY(-2px); }
+  .demo-tab .tab-icon { font-size: 24px; margin-bottom: 8px; }
+  .demo-tab .tab-name { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); }
+
+  /* Animated counter */
+  @keyframes countUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .animate-in { animation: fadeInUp 0.6s ease-out forwards; }
+  .animate-delay-1 { animation-delay: 0.15s; opacity: 0; }
+  .animate-delay-2 { animation-delay: 0.3s; opacity: 0; }
+  .animate-delay-3 { animation-delay: 0.45s; opacity: 0; }
+  .roi-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); transition: all 0.3s; }
+  .highlight-number { animation: pulse 2s ease-in-out infinite; display: inline-block; }
+
+  /* Finance use case accent */
+  .finance-badge { background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; }
+  .use-case.finance-use-case { border-left: 4px solid var(--accent); }
+
+  @media print { .hero { padding: 40px; } .hero h1 { font-size: 28px; } section { padding: 30px 0; } .use-case { page-break-inside: avoid; } }
+  @media (max-width: 700px) { .hero { padding: 40px 24px; } .hero h1 { font-size: 28px; } .hero-stats { gap: 20px; } .container { padding: 0 20px; } .problem-grid, .before-after, .cap-grid, .roi-grid { grid-template-columns: 1fr; } .demo-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">Executive Brief</div>
+    <h1>AI-Powered Profitability:<br><span>Claude Code</span> for Convenience &amp; Foodservice Distribution</h1>
+    <p class="subtitle">
+      How Anthropic&rsquo;s AI coding agent transforms owner-operated distributors
+      from data-rich and insight-poor to margin-optimized.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">Same Day</div>
+        <div class="label">From Raw Data<br>to Dashboard</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">$40,800</div>
+        <div class="label">Annual Labor<br>Savings (Minimum)</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">10 Tabs</div>
+        <div class="label">CFO-Ready<br>Financial Model</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">You Own It</div>
+        <div class="label">Full Codebase,<br>No Vendor Lock-In</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THE INDUSTRY CHALLENGE -->
+<section>
+  <div class="container">
+    <div class="section-label">The Industry Challenge</div>
+    <h2>Convenience Distribution Is Data-Rich and Insight-Poor</h2>
+    <p>
+      Mid-market convenience and foodservice distributors generate massive volumes of transactional
+      data every day. Thousands of SKUs across multiple product categories, hundreds of customer
+      accounts, dozens of vendor relationships, daily route deliveries spanning multiple states.
+      The data exists. The problem is that it sits in spreadsheets, ERP exports, and disconnected
+      systems, rarely converted into actionable insight.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h4>Margin Blind Spots</h4>
+        <p>Without automated category-level benchmarking, distributors often don&rsquo;t know which product lines are trailing industry averages &mdash; or by how much. Margin erosion in high-volume categories can go undetected for months.</p>
+      </div>
+      <div class="problem-card">
+        <h4>Hidden Unprofitable Accounts</h4>
+        <p>Many distributors lack account-level profitability visibility. Customers that generate strong top-line revenue may actually operate below cost-to-serve, dragging down blended margins across the business.</p>
+      </div>
+      <div class="problem-card">
+        <h4>Manual Reporting</h4>
+        <p>Finance teams spend significant hours each month assembling reports from raw data. By the time insights reach the owner, the window to act on them has often closed.</p>
+      </div>
+      <div class="problem-card">
+        <h4>Sales Misalignment</h4>
+        <p>When reps are measured only on revenue attainment, the natural incentive is to chase volume in low-margin categories rather than drive profitable mix. This misalignment compounds over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS CLAUDE CODE -->
+<section>
+  <div class="container">
+    <div class="section-label">The Solution</div>
+    <h2>What Claude Code Is &mdash; and Why It Matters for Distribution</h2>
+    <p>
+      Claude Code is Anthropic&rsquo;s AI-powered coding agent. It operates directly from the command
+      line and can read, analyze, and build software from your existing data &mdash; Excel files, CSVs,
+      ERP exports &mdash; without requiring a data warehouse, BI platform, or IT implementation project.
+    </p>
+    <p>
+      For an owner-operated distributor like Topicz, this means an entirely new approach to analytics
+      and decision support:
+    </p>
+
+    <div class="cap-grid">
+      <div class="cap-card">
+        <div class="icon">&#128202;</div>
+        <h4>Instant Analytics</h4>
+        <p>Describe what you need. Claude Code builds a complete analysis pipeline &mdash; financial summary, category P&L, customer segmentation, vendor scorecards &mdash; same day.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128200;</div>
+        <h4>Industry Benchmarking</h4>
+        <p>Embed NACS/NIQ margin benchmarks. Every run compares your category performance against industry averages and calculates the gap in bps and dollars.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128101;</div>
+        <h4>Customer Intelligence</h4>
+        <p>Automated CORE/DRAIN segmentation, Pareto analysis on GP contribution, and repricing impact modeling for unprofitable accounts.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128176;</div>
+        <h4>Zero Infrastructure</h4>
+        <p>No servers, no SaaS contracts, no data warehouse. Claude Code runs on a standard laptop with the Excel files your team already produces.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#9881;&#65039;</div>
+        <h4>Repeatable &amp; Evolving</h4>
+        <p>Run monthly with fresh data &mdash; one command. Modify benchmarks, add rules, extend reports. No recurring license fees or consultant dependency.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128295;</div>
+        <h4>You Own the Code</h4>
+        <p>Every analysis is a Python codebase you own. No vendor lock-in. Modify it, extend it, or hand it to any developer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section>
+  <div class="container">
+    <div class="section-label">Profitability Levers</div>
+    <h2>Seven Ways Claude Code Increases Profitability for Distributors Like Topicz</h2>
+
+    <!-- USE CASE 1 -->
+    <div class="use-case">
+      <div class="use-case-header">
+        <div>
+          <div class="use-case-number">Use Case 01</div>
+          <h3>Category Margin Gap Analysis</h3>
+        </div>
+        <div class="lever-badge">Close gaps to industry benchmarks</div>
+      </div>
+      <div class="use-case-body">
+        <p>
+          Compares your category-level gross margins against configurable industry benchmarks.
+          Calculates the gap in basis points and estimates incremental gross profit at parity &mdash;
+          a concrete dollar target per category for the owner and procurement team.
+        </p>
+        <div class="before-after">
+          <div class="before">
+            <strong>Before Claude Code</strong>
+            <ul>
+              <li>Category margins reviewed quarterly at best</li>
+              <li>No industry benchmark comparison</li>
+              <li>Margin erosion discovered months late</li>
+              <li>Vendor negotiations based on instinct</li>
+            </ul>
+          </div>
+          <div class="after">
+            <strong>After Claude Code</strong>
+            <ul>
+              <li>Monthly gap analysis with 8-category breakdown</li>
+              <li>Embedded NACS benchmarks in config file</li>
+              <li>Basis-point gap with dollar-value impact</li>
+              <li>Vendor-specific negotiation targets</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 2 -->
+    <div class="use-case">
+      <div class="use-case-header">
+        <div>
+          <div class="use-case-number">Use Case 02</div>
+          <h3>Customer Profitability Segmentation</h3>
+        </div>
+        <div class="lever-badge">Identify &amp; remediate unprofitable accounts</div>
+      </div>
+      <div class="use-case-body">
+        <p>
+          Segments customers into CORE, GROW, WATCH, and DRAIN tiers. Models repricing and
+          exit scenarios with Pareto analysis on gross profit contribution &mdash; quantifying
+          the impact of remediating unprofitable accounts.
+        </p>
+        <div class="before-after">
+          <div class="before">
+            <strong>Before Claude Code</strong>
+            <ul>
+              <li>Customer profitability unknown at account level</li>
+              <li>Sales reps incentivized on revenue, not margin</li>
+              <li>No systematic unprofitable account review</li>
+              <li>&ldquo;Keep every customer&rdquo; culture</li>
+            </ul>
+          </div>
+          <div class="after">
+            <strong>After Claude Code</strong>
+            <ul>
+              <li>Tier-level segmentation with margin visibility</li>
+              <li>Repricing scenario modeling (e.g., +200bps)</li>
+              <li>Bottom-account exit with margin-gain calc</li>
+              <li>Pareto analysis: X% of customers = 80% of GP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 3 -->
+    <div class="use-case">
+      <div class="use-case-header">
+        <div>
+          <div class="use-case-number">Use Case 03</div>
+          <h3>Category Mix Optimization</h3>
+        </div>
+        <div class="lever-badge">Shift mix to higher-margin categories</div>
+      </div>
+      <div class="use-case-body">
+        <p>
+          Models what-if mix-shift scenarios: reduce low-margin category share and redirect
+          into Foodservice, Energy Drinks, and Frozen. Produces a concrete EBITDA bridge from
+          current mix to target mix.
+        </p>
+        <div class="before-after">
+          <div class="before">
+            <strong>Before Claude Code</strong>
+            <ul>
+              <li>Low-margin categories dominate revenue mix</li>
+              <li>No mix-shift modeling capability</li>
+              <li>High-margin categories under-invested</li>
+              <li>EBITDA trajectory unknown or declining</li>
+            </ul>
+          </div>
+          <div class="after">
+            <strong>After Claude Code</strong>
+            <ul>
+              <li>Modeled mix-shift with EBITDA impact</li>
+              <li>Specific category growth targets for sales</li>
+              <li>Path from current to target margin</li>
+              <li>Monthly tracking against modeled scenario</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 4 -->
+    <div class="use-case">
+      <div class="use-case-header">
+        <div>
+          <div class="use-case-number">Use Case 04</div>
+          <h3>Vendor Scorecard &amp; Negotiation Intelligence</h3>
+        </div>
+        <div class="lever-badge">Data-driven vendor negotiations</div>
+      </div>
+      <div class="use-case-body">
+        <p>
+          Scores every vendor on a weighted composite: margin delivery, fill rate, promotional
+          support, and strategic rating. Flags low fill rates on high-volume vendors and identifies
+          margin laggards &mdash; building a data-driven negotiation target list.
+        </p>
+        <div class="before-after">
+          <div class="before">
+            <strong>Before Claude Code</strong>
+            <ul>
+              <li>Vendor reviews annual and subjective</li>
+              <li>Fill rate issues found at the shelf</li>
+              <li>No composite scoring across dimensions</li>
+              <li>Negotiation leverage unused</li>
+            </ul>
+          </div>
+          <div class="after">
+            <strong>After Claude Code</strong>
+            <ul>
+              <li>All vendors scored, ranked, categorized</li>
+              <li>Fill rate alerts with estimated lost sales</li>
+              <li>Bottom-ranked negotiation targets identified</li>
+              <li>Category-level margin peer comparison</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 5 -->
+    <div class="use-case">
+      <div class="use-case-header">
+        <div>
+          <div class="use-case-number">Use Case 05</div>
+          <h3>Sales Force Performance &amp; Territory Intelligence</h3>
+        </div>
+        <div class="lever-badge">Align reps with margin goals</div>
+      </div>
+      <div class="use-case-body">
+        <p>
+          Identifies &ldquo;volume chasers&rdquo; &mdash; reps hitting revenue by selling low-margin
+          categories. Tracks net account growth, territory balance, and margin quality relative to
+          company average. Provides coaching-ready data for sales management.
+        </p>
+        <div class="before-after">
+          <div class="before">
+            <strong>Before Claude Code</strong>
+            <ul>
+              <li>Quota attainment is the only metric tracked</li>
+              <li>Reps rewarded for revenue, not profitability</li>
+              <li>Account churn hidden in aggregates</li>
+              <li>Territory imbalances undetected</li>
+            </ul>
+          </div>
+          <div class="after">
+            <strong>After Claude Code</strong>
+            <ul>
+              <li>Rep-level blended margin analysis</li>
+              <li>Low-margin reps identified with gap sizing</li>
+              <li>Net account growth tracked per rep</li>
+              <li>Territory balance and coverage metrics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 6 -->
+    <div class="use-case">
+      <div class="use-case-header">
+        <div>
+          <div class="use-case-number">Use Case 06</div>
+          <h3>Automated Executive Dashboard &amp; Recommendations</h3>
+        </div>
+        <div class="lever-badge">One command, prioritized actions</div>
+      </div>
+      <div class="use-case-body">
+        <p>
+          One command generates the full executive dashboard &mdash; 8-tab Excel workbook plus HTML
+          report. Rule-based recommendation engine produces prioritized actions (CRITICAL / HIGH /
+          MEDIUM / LOW) with estimated impact, timeframe, and suggested owner.
+        </p>
+        <div class="before-after">
+          <div class="before">
+            <strong>Before Claude Code</strong>
+            <ul>
+              <li>Days spent building monthly reports</li>
+              <li>Reports are backward-looking, no actions</li>
+              <li>Formatting inconsistencies month to month</li>
+              <li>Insights arrive too late</li>
+            </ul>
+          </div>
+          <div class="after">
+            <strong>After Claude Code</strong>
+            <ul>
+              <li>One command, full dashboard + recommendations</li>
+              <li>Prioritized action list with dollar impact</li>
+              <li>Consistent output every month</li>
+              <li>Configurable benchmarks &mdash; edit JSON, not code</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 7 — FINANCE & ACCOUNTING -->
+    <div class="use-case finance-use-case">
+      <div class="use-case-header">
+        <div>
+          <div class="use-case-number">Use Case 07</div>
+          <h3>CFO-Ready Finance &amp; Accounting Model</h3>
+        </div>
+        <div class="lever-badge finance-badge">Full financial intelligence suite</div>
+      </div>
+      <div class="use-case-body">
+        <p>
+          Claude Code generates a complete, 10-tab Excel financial model from your raw data &mdash;
+          Executive P&amp;L with KPI scorecards, Cash Flow statement with rolling forecast, Balance Sheet
+          with monthly snapshots, Working Capital analysis (DSO/DPO/DIO/CCC trending), Customer
+          Profitability matrix with fully-loaded cost allocation, Category P&amp;L with NACS benchmarking,
+          Budget vs. Actual variance with RAG status, 28-metric KPI Scorecard, three-scenario analysis
+          with sensitivity tables, and Tax &amp; ESOP planning with $22.8M in identified savings.
+        </p>
+        <div class="before-after">
+          <div class="before">
+            <strong>Before Claude Code</strong>
+            <ul>
+              <li>40+ hours/month assembling financial reports</li>
+              <li>No integrated P&amp;L-to-cash-flow linkage</li>
+              <li>Static Excel models rebuilt every quarter</li>
+              <li>Scenario analysis done ad hoc, if at all</li>
+              <li>No real-time KPI visibility for the owner</li>
+            </ul>
+          </div>
+          <div class="after">
+            <strong>After Claude Code</strong>
+            <ul>
+              <li>One command &rarr; full 10-tab financial model</li>
+              <li>P&amp;L, Cash Flow, Balance Sheet all linked</li>
+              <li>Monthly auto-refresh from ERP export</li>
+              <li>Base/Upside/Downside with valuation impact</li>
+              <li>28 KPIs with RAG status and trend tracking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="roi-section">
+  <div class="container">
+    <div class="section-label">Return on Investment</div>
+    <h2>The Financial Case for Claude Code</h2>
+    <p>
+      Beyond margin improvement, Claude Code delivers immediate ROI through labor savings alone.
+      Here&rsquo;s the math for a distributor of Topicz&rsquo;s size:
+    </p>
+
+    <div class="roi-grid">
+      <div class="roi-card animate-in animate-delay-1">
+        <div class="roi-num highlight-number">40</div>
+        <div class="roi-unit">Hours / Month Saved</div>
+        <div class="roi-desc">Analyst time currently spent building reports, pulling data, and formatting spreadsheets &mdash; eliminated.</div>
+      </div>
+      <div class="roi-card animate-in animate-delay-2">
+        <div class="roi-num highlight-number">$40,800</div>
+        <div class="roi-unit">Annual Labor Savings</div>
+        <div class="roi-desc">At $85/hr fully-loaded cost for a financial analyst, 480 hours/year = $40,800 in direct savings.</div>
+      </div>
+      <div class="roi-card animate-in animate-delay-3">
+        <div class="roi-num highlight-number">12x</div>
+        <div class="roi-unit">ROI on Subscription</div>
+        <div class="roi-desc">Claude Code subscription pays for itself in the first month. Every subsequent month is pure margin.</div>
+      </div>
+    </div>
+
+    <div class="roi-breakdown">
+      <table>
+        <tr>
+          <th>Savings Category</th>
+          <th>Hours / Month</th>
+          <th>Annual Value</th>
+          <th>Notes</th>
+        </tr>
+        <tr>
+          <td>Monthly financial reporting</td>
+          <td>16 hrs</td>
+          <td>$16,320</td>
+          <td>P&amp;L, cash flow, balance sheet assembly</td>
+        </tr>
+        <tr>
+          <td>Customer profitability analysis</td>
+          <td>8 hrs</td>
+          <td>$8,160</td>
+          <td>Tier segmentation, DRAIN identification</td>
+        </tr>
+        <tr>
+          <td>Category benchmarking</td>
+          <td>6 hrs</td>
+          <td>$6,120</td>
+          <td>NACS margin comparison, gap analysis</td>
+        </tr>
+        <tr>
+          <td>Budget variance &amp; KPI tracking</td>
+          <td>6 hrs</td>
+          <td>$6,120</td>
+          <td>BvA reports, KPI scorecard updates</td>
+        </tr>
+        <tr>
+          <td>Ad hoc analysis requests</td>
+          <td>4 hrs</td>
+          <td>$4,080</td>
+          <td>Scenario modeling, vendor reviews, one-offs</td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><strong>40 hrs</strong></td>
+          <td class="roi-total">$40,800</td>
+          <td><strong>Before margin improvement impact</strong></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top: 30px;">
+      <p>
+        This ROI calculation only reflects labor savings. The real value is in the
+        margin improvements these analyses enable &mdash; closing even 10% of the identified
+        $7.5M margin gap delivers $750,000 in incremental EBITDA annually.
+      </p>
+      <div class="attribution">&mdash; Excluding EBITDA multiple impact on enterprise value</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO OUTPUT -->
+<section class="demo-section">
+  <div class="container">
+    <div class="section-label" style="color: var(--accent);">Live Demo Output</div>
+    <h2 style="color: #fff;">What Claude Code Actually Builds</h2>
+    <p style="color: #b0b8c8; font-size: 18px; max-width: 700px;">
+      The Finance &amp; Accounting Model below was generated entirely by Claude Code from
+      a single prompt. No templates, no macros, no manual formatting. 10 tabs of
+      professional, board-ready financial intelligence.
+    </p>
+
+    <div class="demo-grid">
+      <div class="demo-tab">
+        <div class="tab-icon">&#128202;</div>
+        <div class="tab-name">Executive P&amp;L</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#128176;</div>
+        <div class="tab-name">Cash Flow</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#128200;</div>
+        <div class="tab-name">Balance Sheet</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#128260;</div>
+        <div class="tab-name">Working Capital</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#128101;</div>
+        <div class="tab-name">Customer Matrix</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#128203;</div>
+        <div class="tab-name">Category P&amp;L</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#127919;</div>
+        <div class="tab-name">Budget vs Actual</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#128200;</div>
+        <div class="tab-name">KPI Scorecard</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#128736;</div>
+        <div class="tab-name">Scenario Analysis</div>
+      </div>
+      <div class="demo-tab">
+        <div class="tab-icon">&#127970;</div>
+        <div class="tab-name">Tax &amp; ESOP</div>
+      </div>
+    </div>
+
+    <p style="color: #8892a4; font-size: 14px; text-align: center; margin-top: 20px; font-family: 'Helvetica Neue', Arial, sans-serif;">
+      Professional formatting &bull; Charts &amp; conditional formatting &bull; Navy/gold color scheme &bull; Print-ready &bull; Frozen panes &bull; 28+ KPIs
+    </p>
+  </div>
+</section>
+
+<!-- COMPETITIVE COMPARISON -->
+<section>
+  <div class="container">
+    <div class="section-label">Competitive Advantage</div>
+    <h2>Claude Code vs. Traditional Approaches</h2>
+    <p>
+      Most distributors face a choice between expensive BI platforms, consulting engagements
+      that produce static deliverables, or the status quo. Claude Code is a different model:
+    </p>
+
+    <table class="impact-table">
+      <tr>
+        <th>Dimension</th>
+        <th>Traditional BI</th>
+        <th>Consulting</th>
+        <th>Claude Code</th>
+      </tr>
+      <tr><td><strong>Time to Value</strong></td><td>3&ndash;6 months</td><td>6&ndash;12 weeks</td><td><strong>Same day</strong></td></tr>
+      <tr><td><strong>Cost Model</strong></td><td>Annual license + implementation</td><td>Project engagement fee</td><td><strong>Subscription only</strong></td></tr>
+      <tr><td><strong>Customization</strong></td><td>Requires developers</td><td>Deliverable is a PDF</td><td><strong>Full codebase you own</strong></td></tr>
+      <tr><td><strong>Ongoing Use</strong></td><td>Manual maintenance</td><td>Engagement ends</td><td><strong>One command / month</strong></td></tr>
+      <tr><td><strong>Benchmarks</strong></td><td>Separate subscription</td><td>Static, included</td><td><strong>Editable config file</strong></td></tr>
+      <tr><td><strong>Recommendations</strong></td><td>Data, not actions</td><td>Manual, not automated</td><td><strong>Auto-prioritized, quantified</strong></td></tr>
+      <tr><td><strong>Lock-in</strong></td><td>High</td><td>None (no tools remain)</td><td><strong>None &mdash; you own it</strong></td></tr>
+      <tr><td><strong>Owner-Operated Fit</strong></td><td>Enterprise IT teams</td><td>Board-level audiences</td><td><strong>Hands-on owners who act</strong></td></tr>
+    </table>
+
+    <div class="callout">
+      <p>
+        Claude Code doesn&rsquo;t replace your team &mdash; it gives your existing team superpowers.
+        Your CFO gets industry-grade analytics. Your sales manager gets a prioritized action list.
+        Your procurement lead gets vendor scorecards. All from data you already collect.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND SALES -->
+<section>
+  <div class="container">
+    <div class="section-label">Beyond Sales Analytics</div>
+    <h2>Additional Profitability Applications</h2>
+    <p>
+      The sales analysis agent is the starting point. Claude Code can build additional automated
+      tools across the entire operation:
+    </p>
+
+    <div class="cap-grid">
+      <div class="cap-card">
+        <div class="icon">&#128666;</div>
+        <h4>Route Optimization</h4>
+        <p>Analyze delivery density, cost-per-stop, and minimum order economics to reduce transportation expense.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128230;</div>
+        <h4>Inventory Intelligence</h4>
+        <p>Demand forecasting from order history. Reduce stockouts and excess inventory simultaneously.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128209;</div>
+        <h4>Contract Analysis</h4>
+        <p>Compare vendor terms, pricing tiers, and promotional commitments across your supplier base.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128200;</div>
+        <h4>Dynamic Pricing</h4>
+        <p>Pricing rules by customer tier, category, and competitive position. End blanket pricing.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128221;</div>
+        <h4>Compliance</h4>
+        <p>Automated regulatory reporting, multi-state tax calculations, tobacco/alcohol compliance.</p>
+      </div>
+      <div class="cap-card">
+        <div class="icon">&#128188;</div>
+        <h4>M&amp;A Due Diligence</h4>
+        <p>Same analysis on an acquisition target&rsquo;s data &mdash; customer quality, margin gaps, vendor dependencies &mdash; in hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPLEMENTATION ROADMAP -->
+<section>
+  <div class="container">
+    <div class="section-label">Implementation</div>
+    <h2>Getting Started: A Practical Roadmap</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-phase">Week 1 &mdash; Quick Win</div>
+        <h4>Deploy the Sales Analysis Agent</h4>
+        <p>Export your current sales data. Run the agent. Review the executive dashboard and prioritized recommendations with your leadership team. Assign owners to the top actions.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Weeks 2&ndash;4 &mdash; Foundation</div>
+        <h4>Configure and Automate</h4>
+        <p>Update the configuration file with your actual industry benchmarks. Establish a monthly data export process. Confirm the pipeline runs reliably with production data.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Weeks 5&ndash;8 &mdash; Execution</div>
+        <h4>Act on Customer and Pricing Intelligence</h4>
+        <p>Use customer segmentation data to initiate repricing conversations. Build pricing rules based on tier, category, and margin floors. Track margin recovery weekly.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Weeks 9&ndash;12 &mdash; Scale</div>
+        <h4>Vendor Negotiations and Operational Analysis</h4>
+        <p>Leverage vendor scorecards in procurement negotiations. Expand analysis to route optimization, delivery economics, and inventory intelligence.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Ongoing</div>
+        <h4>Continuous Intelligence</h4>
+        <p>Monthly dashboard generation becomes routine. Each month&rsquo;s recommendations update automatically based on fresh data. The owner reviews a single report with clear priorities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta-section">
+      <h2>Your Data Already Has the Answers</h2>
+      <p>Claude Code just asks the right questions. Start with the data you already have.</p>
+      <a href="https://claude.ai/claude-code" class="cta-button">Get Claude Code &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Prepared with Claude Code by Anthropic &nbsp;|&nbsp; Tailored for the convenience &amp; foodservice distribution industry &nbsp;|&nbsp; February 2026
+</footer>
+
+</body>
+</html>
